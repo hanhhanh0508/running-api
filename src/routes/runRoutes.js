@@ -154,5 +154,34 @@ router.get('/:id', verifyToken, async (req, res) => {
     res.status(500).json({ message: 'Lỗi server!' });
   }
 });
+// 6. DELETE /api/runs/:id -> Xóa một buổi chạy và toàn bộ tọa độ liên quan
+router.delete('/:id', verifyToken, async (req, res) => {
+  try {
+    const runId = parseInt(req.params.id, 10);
+    if (Number.isNaN(runId)) {
+      return res.status(400).json({ message: 'ID buổi chạy không hợp lệ!' });
+    }
 
+    // Kiểm tra quyền sở hữu buổi chạy
+    const checkRun = await pool.query(
+      'SELECT id FROM runs WHERE id = $1 AND user_id = $2',
+      [runId, req.user.userId]
+    );
+    if (checkRun.rows.length === 0) {
+      return res.status(404).json({ message: 'Không tìm thấy buổi chạy!' });
+    }
+
+    // Xóa tọa độ chi tiết trước, sau đó xóa bản ghi buổi chạy
+    await pool.query('DELETE FROM run_coordinates WHERE run_id = $1', [runId]);
+    await pool.query('DELETE FROM runs WHERE id = $1 AND user_id = $2', [
+      runId,
+      req.user.userId,
+    ]);
+
+    res.json({ message: 'Đã xóa buổi chạy thành công!' });
+  } catch (error) {
+    console.error('Lỗi xóa buổi chạy:', error);
+    res.status(500).json({ message: 'Lỗi server khi xóa buổi chạy!' });
+  }
+});
 module.exports = router;
