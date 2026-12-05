@@ -128,7 +128,81 @@ router.get('/', verifyToken, async (req, res) => {
   }
 });
 
-// 5. GET /api/runs/:id -> Xem chi tiết 1 buổi chạy kèm mảng tọa độ vẽ lại bản đồ
+// 5. GET /api/runs/stats -> Thống kê 7 ngày chạy bộ gần nhất
+router.get('/stats', verifyToken, async (req, res) => {
+  try {
+    const result = await pool.query(
+      `WITH last_7_days AS (
+        SELECT generate_series(
+          CURRENT_DATE - INTERVAL '6 days',
+          CURRENT_DATE,
+          INTERVAL '1 day'
+        )::date AS day
+      ),
+      daily_runs AS (
+        SELECT
+          COALESCE(end_time, start_time, created_at)::date AS run_date,
+          COUNT(*)::int AS runs_count,
+          COALESCE(SUM(total_distance_meters), 0) AS total_distance_meters,
+          COALESCE(SUM(duration_seconds), 0)::int AS total_duration_seconds,
+          COALESCE(SUM(calories_burned), 0) AS total_calories
+        FROM runs
+        WHERE user_id = $1
+          AND status = 'completed'
+          AND COALESCE(end_time, start_time, created_at)::date >= CURRENT_DATE - INTERVAL '6 days'
+          AND COALESCE(end_time, start_time, created_at)::date <= CURRENT_DATE
+        GROUP BY COALESCE(end_time, start_time, created_at)::date
+      )
+      SELECT
+        TO_CHAR(d.day, 'YYYY-MM-DD') AS date,
+        COALESCE(r.runs_count, 0)::int AS runs_count,
+        ROUND((COALESCE(r.total_distance_meters, 0) / 1000.0)::numeric, 2)::float8 AS distance_km,
+        COALESCE(r.total_duration_seconds, 0)::int AS duration_seconds,
+        ROUND(COALESCE(r.total_calories, 0)::numeric, 1)::float8 AS calories
+      FROM last_7_days d
+      LEFT JOIN daily_runs r ON r.run_date = d.day
+      ORDER BY d.day ASC`,
+      [req.user.userId]
+    );
+
+    const days = result.rows.map((row) => ({
+      date: row.date,
+      runs_count: Number(row.runs_count) || 0,
+      distance_km: Number(row.distance_km) || 0,
+      duration_seconds: Number(row.duration_seconds) || 0,
+      calories: Number(row.calories) || 0,
+    }));
+
+    const totals = days.reduce(
+      (acc, day) => ({
+        total_runs: acc.total_runs + day.runs_count,
+        total_distance_km: acc.total_distance_km + day.distance_km,
+        total_duration_seconds: acc.total_duration_seconds + day.duration_seconds,
+        total_calories: acc.total_calories + day.calories,
+      }),
+      {
+        total_runs: 0,
+        total_distance_km: 0,
+        total_duration_seconds: 0,
+        total_calories: 0,
+      }
+    );
+
+    const summary = {
+      total_runs: totals.total_runs,
+      total_distance_km: Number(totals.total_distance_km.toFixed(2)),
+      total_duration_seconds: totals.total_duration_seconds,
+      total_calories: Number(totals.total_calories.toFixed(1)),
+    };
+
+    res.json({ summary, days });
+  } catch (error) {
+    console.error('Lỗi lấy thống kê chạy bộ:', error);
+    res.status(500).json({ message: 'Lỗi server khi lấy thống kê!' });
+  }
+});
+
+// 6. GET /api/runs/:id -> Xem chi tiết 1 buổi chạy kèm mảng tọa độ vẽ lại bản đồ
 router.get('/:id', verifyToken, async (req, res) => {
   try {
     const runId = parseInt(req.params.id, 10);
