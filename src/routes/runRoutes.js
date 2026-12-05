@@ -188,11 +188,24 @@ router.get('/stats', verifyToken, async (req, res) => {
       }
     );
 
+    const goalResult = await pool.query(
+      'SELECT COALESCE(weekly_goal_km, 10)::float8 AS weekly_goal_km FROM users WHERE id = $1',
+      [req.user.userId]
+    );
+    const weeklyGoalKm =
+      goalResult.rows.length > 0 ? Number(goalResult.rows[0].weekly_goal_km) || 10 : 10;
+
+    const totalDistanceKm = Number(totals.total_distance_km.toFixed(2));
+    const avgPaceSeconds =
+      totalDistanceKm > 0.01 ? Math.round(totals.total_duration_seconds / totalDistanceKm) : 0;
+
     const summary = {
       total_runs: totals.total_runs,
-      total_distance_km: Number(totals.total_distance_km.toFixed(2)),
+      total_distance_km: totalDistanceKm,
       total_duration_seconds: totals.total_duration_seconds,
       total_calories: Number(totals.total_calories.toFixed(1)),
+      avg_pace_seconds_per_km: avgPaceSeconds,
+      weekly_goal_km: weeklyGoalKm,
     };
 
     res.json({ summary, days });
