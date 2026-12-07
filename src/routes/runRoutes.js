@@ -71,12 +71,27 @@ router.post('/:id/coordinates', verifyToken, async (req, res) => {
 router.put('/:id', verifyToken, async (req, res) => {
   try {
     const runId = parseInt(req.params.id, 10);
+    if (Number.isNaN(runId)) {
+      return res.status(400).json({ message: 'ID buổi chạy không hợp lệ!' });
+    }
+
     const {
       total_distance_meters = 0,
       duration_seconds = 0,
       avg_pace_seconds_per_km = 0,
-      calories_burned = 0,
+      calories_burned,
     } = req.body;
+
+    let finalCalories = Number(calories_burned);
+    if (!Number.isFinite(finalCalories) || (finalCalories <= 0 && total_distance_meters > 0)) {
+      const userRes = await pool.query(
+        'SELECT COALESCE(weight, 60)::float8 AS weight FROM users WHERE id = $1',
+        [req.user.userId]
+      );
+      const userWeight = userRes.rows.length > 0 ? Number(userRes.rows[0].weight) || 60 : 60;
+      const distanceKm = Number(total_distance_meters) / 1000.0;
+      finalCalories = Number((distanceKm * userWeight * 1.036).toFixed(1));
+    }
 
     const result = await pool.query(
       `UPDATE runs
@@ -92,7 +107,7 @@ router.put('/:id', verifyToken, async (req, res) => {
         total_distance_meters,
         duration_seconds,
         avg_pace_seconds_per_km,
-        calories_burned,
+        finalCalories,
         runId,
         req.user.userId,
       ]
@@ -219,6 +234,9 @@ router.get('/stats', verifyToken, async (req, res) => {
 router.get('/:id', verifyToken, async (req, res) => {
   try {
     const runId = parseInt(req.params.id, 10);
+    if (Number.isNaN(runId)) {
+      return res.status(400).json({ message: 'ID buổi chạy không hợp lệ!' });
+    }
     const runResult = await pool.query(
       'SELECT * FROM runs WHERE id = $1 AND user_id = $2',
       [runId, req.user.userId]
