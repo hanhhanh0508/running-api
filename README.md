@@ -17,10 +17,14 @@ running-api/
 │   │   └── db.js               # Cấu hình kết nối PostgreSQL Pool
 │   ├── middleware/
 │   │   └── authMiddleware.js   # Middleware xác thực Bearer JWT Token
+│   ├── ai/
+│   │   ├── nlu_training_data.json # Tập dữ liệu huấn luyện 11 Intents tiếng Việt (kiểu Rasa)
+│   │   └── nluEngine.js        # Bộ phân loại NLU TF-IDF Cosine + trích xuất Entity (km, phút, calo)
 │   ├── routes/
 │   │   ├── authRoutes.js       # Đăng ký & Đăng nhập
 │   │   ├── userRoutes.js       # Xem & Cập nhật hồ sơ, mục tiêu tuần
-│   │   └── runRoutes.js        # Quản lý buổi chạy, tọa độ GPS & thống kê 7 ngày
+│   │   ├── runRoutes.js        # Quản lý buổi chạy, tọa độ GPS & thống kê 7 ngày
+│   │   └── aiRoutes.js         # Trợ lý AI Running Coach & phân tích chuyên sâu buổi chạy
 │   └── index.js                # Điểm khởi chạy Express Server
 ├── schema.sql                  # Script khởi tạo bảng PostgreSQL
 ├── .env.example                # Mẫu cấu hình biến môi trường
@@ -77,3 +81,5 @@ Server mặc định chạy tại `http://localhost:5000`.
 | `GET` | `/api/runs/stats` | Có (JWT) | Thống kê quãng đường, calo, pace TB & tiến độ mục tiêu 7 ngày gần nhất |
 | `GET` | `/api/runs/:id` | Có (JWT) | Xem chi tiết buổi chạy kèm danh sách tọa độ vẽ lại bản đồ |
 | `DELETE` | `/api/runs/:id` | Có (JWT) | Xóa buổi chạy và toàn bộ tọa độ liên quan |
+| `POST` | `/api/ai/chat` | Có (JWT) | Chat với AI Running Coach (NLU Intent/Entity tiếng Việt + dữ liệu PostgreSQL) |
+| `GET` | `/api/ai/analyze-run/:id` | Có (JWT) | AI phân tích chuyên sâu hiệu suất & gợi ý hồi phục cho 1 buổi chạy |

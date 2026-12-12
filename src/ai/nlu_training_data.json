@@ -1,0 +1,168 @@
+{
+  "locale": "vi",
+  "intents": [
+    {
+      "intent": "greet",
+      "description": "Chào hỏi và giới thiệu trợ lý AI Coach",
+      "utterances": [
+        "xin chào",
+        "chào bạn",
+        "hello",
+        "hi coach",
+        "alo",
+        "chào huấn luyện viên",
+        "bạn là ai",
+        "bạn giúp được gì cho mình",
+        "ai coach ơi",
+        "hướng dẫn mình với",
+        "chào buổi sáng",
+        "chào buổi tối"
+      ]
+    },
+    {
+      "intent": "ask_weekly_progress",
+      "description": "Kiểm tra tiến độ mục tiêu tuần và thống kê 7 ngày qua",
+      "utterances": [
+        "tuần này mình chạy được bao nhiêu rồi",
+        "tiến độ mục tiêu tuần này của tôi thế nào",
+        "xem thống kê 7 ngày gần nhất",
+        "mình còn thiếu bao nhiêu km để đạt mục tiêu tuần",
+        "tổng kết tuần này giúp mình",
+        "tuần qua mình chạy được mấy buổi",
+        "kiểm tra tiến độ chạy bộ tuần này",
+        "mình đã hoàn thành mục tiêu tuần chưa",
+        "kết quả chạy tuần này ra sao",
+        "báo cáo thành tích tuần"
+      ]
+    },
+    {
+      "intent": "suggest_today_run",
+      "description": "Gợi ý bài tập và quãng đường chạy hôm nay dựa trên thể trạng và mục tiêu",
+      "utterances": [
+        "hôm nay mình nên chạy bao nhiêu km",
+        "gợi ý bài chạy hôm nay cho mình",
+        "tư vấn lịch chạy hôm nay",
+        "chiều nay chạy mấy km thì vừa",
+        "hôm nay chạy pace bao nhiêu là hợp lý",
+        "tôi nên chạy như thế nào hôm nay",
+        "đề xuất cự ly chạy hôm nay",
+        "sáng nay nên chạy bao xa",
+        "hôm nay tập bài gì đây coach",
+        "gợi ý quãng đường chạy tiếp theo"
+      ]
+    },
+    {
+      "intent": "analyze_latest_run",
+      "description": "Phân tích và đánh giá buổi chạy gần nhất trong lịch sử",
+      "utterances": [
+        "đánh giá buổi chạy gần nhất của mình",
+        "nhận xét bài chạy vừa rồi",
+        "phân tích buổi chạy mới nhất",
+        "buổi chạy hôm qua của tôi thế nào",
+        "pace buổi chạy vừa rồi ổn không",
+        "xem nhận xét lần chạy cuối cùng",
+        "tốc độ chạy vừa rồi của mình nhanh hay chậm",
+        "phân tích kết quả vừa chạy xong",
+        "bài chạy gần đây nhất có tốt không"
+      ]
+    },
+    {
+      "intent": "analyze_bmi_health",
+      "description": "Phân tích chỉ số BMI, cân nặng, chiều cao từ hồ sơ cá nhân",
+      "utterances": [
+        "chỉ số bmi của mình là bao nhiêu",
+        "phân tích cân nặng và chiều cao của tôi",
+        "mình có bị thừa cân hay thiếu cân không",
+        "đánh giá thể trạng cơ thể hiện tại",
+        "xem bmi và tư vấn giảm cân",
+        "cân nặng hiện tại chạy bộ có ổn không",
+        "kiểm tra chỉ số cơ thể bmi",
+        "tôi muốn chạy bộ giảm cân theo bmi",
+        "thể trạng của mình như thế nào"
+      ]
+    },
+    {
+      "intent": "estimate_calories",
+      "description": "Dự tính lượng calo tiêu thụ cho một cự ly km hoặc thời gian chạy",
+      "utterances": [
+        "chạy 5km tốn bao nhiêu calo",
+        "chạy 3 km đốt được bao nhiêu kcal",
+        "tính lượng calo tiêu thụ khi chạy 10km",
+        "chạy bộ 30 phút giảm bao nhiêu calo",
+        "1 km chạy bộ đốt bao nhiêu năng lượng",
+        "ước tính calo khi chạy 7 km",
+        "đốt 500 calo cần chạy bao nhiêu km",
+        "tính calo chạy bộ theo cân nặng của mình",
+        "chạy 45 phút tiêu hao bao nhiêu calo"
+      ]
+    },
+    {
+      "intent": "weekly_training_plan",
+      "description": "Thiết kế lịch tập chạy bộ cả tuần phù hợp mục tiêu",
+      "utterances": [
+        "lên lịch chạy tuần này giúp mình",
+        "thiết kế giáo án chạy bộ 1 tuần",
+        "một tuần nên chạy mấy buổi",
+        "chia lịch chạy trong tuần như thế nào",
+        "kế hoạch tập luyện tuần này",
+        "lập lịch chạy bộ cho người mới",
+        "lên kế hoạch đạt mục tiêu tuần",
+        "phân bổ số km trong 7 ngày sao cho hợp lý"
+      ]
+    },
+    {
+      "intent": "tip_breathing_stamina",
+      "description": "Kỹ thuật hít thở, giữ sức bền, chống xóc hông khi chạy",
+      "utterances": [
+        "sao mình chạy hay bị xóc hông",
+        "cách hít thở khi chạy bộ không bị mệt",
+        "chạy nhanh hụt hơi phải làm sao",
+        "kỹ thuật thở nhịp 3 2 khi chạy",
+        "làm sao để chạy bền không đuối sức",
+        "bị đau tức bụng bên hông khi chạy",
+        "hít bằng mũi hay thở bằng miệng khi chạy",
+        "mẹo tăng sức bền chạy đường dài"
+      ]
+    },
+    {
+      "intent": "tip_injury_warmup",
+      "description": "Khởi động, giãn cơ, phòng tránh đau ống đồng và đau đầu gối",
+      "utterances": [
+        "chạy xong bị đau đầu gối phải làm sao",
+        "bị đau ống đồng khi chạy bộ",
+        "cách khởi động trước khi chạy",
+        "giãn cơ sau khi chạy như thế nào",
+        "phòng tránh chấn thương khi chạy bộ",
+        "bị căng cơ chuột rút bắp chân",
+        "đau cổ chân sau khi chạy",
+        "hướng dẫn làm nóng cơ thể trước khi chạy"
+      ]
+    },
+    {
+      "intent": "tip_hydration_nutrition",
+      "description": "Chế độ uống nước bù điện giải và ăn uống trước/sau khi chạy",
+      "utterances": [
+        "trước khi chạy nên ăn gì",
+        "chạy xong nên uống bao nhiêu nước",
+        "bù nước và điện giải khi chạy bộ",
+        "có nên nhịn đói chạy bộ buổi sáng không",
+        "ăn gì sau khi chạy để phục hồi cơ",
+        "chế độ dinh dưỡng cho người chạy bộ",
+        "ăn trước khi chạy bao lâu để không đau dạ dày"
+      ]
+    },
+    {
+      "intent": "goodbye_thanks",
+      "description": "Cảm ơn và tạm biệt trợ lý AI",
+      "utterances": [
+        "cảm ơn coach nhé",
+        "cảm ơn bạn nhiều",
+        "thank you",
+        "tạm biệt nhé",
+        "ok mình hiểu rồi cảm ơn",
+        "tuyệt quá cảm ơn ai",
+        "bye bye"
+      ]
+    }
+  ]
+}

@@ -4,15 +4,24 @@ const pool = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const userRoutes = require('./routes/userRoutes');
 const runRoutes = require('./routes/runRoutes');
+const aiRoutes = require('./routes/aiRoutes');
+const { nluEngine } = require('./ai/nluEngine');
 require('dotenv').config();
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Huấn luyện mô hình NLU tiếng Việt (kiểu Rasa) ngay khi khởi động Server
+const trainedModel = nluEngine.train();
+console.log(
+  `[AI NLU] Đã huấn luyện thành công ${trainedModel.totalIntents} intents (${trainedModel.totalUtterances} mẫu câu tiếng Việt)`
+);
+
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/runs', runRoutes);
+app.use('/api/ai', aiRoutes);
 
 async function ensureUserProfileColumns() {
   try {

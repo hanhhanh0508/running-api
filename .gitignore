@@ -1,5 +1,6 @@
 node_modules/
 .env
+src/ai/trained_model.json
 .agents/
 .claude/
 .cursor/
